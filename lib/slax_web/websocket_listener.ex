@@ -36,8 +36,11 @@ defmodule SlaxWeb.WebsocketListener do
         protocols: [:http],
         http_opts: %{version: :"HTTP/1.1"},
         tls_opts: [
-          verify: :verify_none,
+          verify: :verify_peer,
           cacerts: :certifi.cacerts(),
+          customize_hostname_check: [
+            match_fun: :public_key.pkix_verify_hostname_match_fun(:https)
+          ],
           depth: 99,
           reuse_sessions: false
         ]

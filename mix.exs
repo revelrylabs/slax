@@ -12,13 +12,7 @@ defmodule Slax.Mixfile do
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       deps: deps(),
-      listeners: [Phoenix.CodeReloader],
-      # NOTE: CVE-2026-43966 is in cowlib's cow_http_struct_hd:escape_string/2, which has
-      # no fixed cowlib release. cowboy 2.16+ and gun 2.4+ reject CR and LF in headers
-      # before they reach cowlib, both are above that here, and slax does not call
-      # cowlib directly. GitHub's gun entry names a patched version that does not
-      # exist; github/advisory-database#9445 corrects it. Remove when cowlib ships a fix.
-      hex: [ignore_advisories: ["CVE-2026-43966"]]
+      listeners: [Phoenix.CodeReloader]
     ]
   end
 
@@ -43,11 +37,11 @@ defmodule Slax.Mixfile do
       {:phoenix, "~> 1.8.5", override: true},
       {:phoenix_pubsub, "~> 2.0"},
       {:phoenix_ecto, "~> 4.7"},
-      {:ecto_sql, "~> 3.14.0"},
-      {:postgrex, "~> 0.22.0"},
+      {:ecto_sql, "~> 3.15.0"},
+      {:postgrex, "~> 0.23.0"},
       {:plug_cowboy, "~> 2.9.0"},
-      {:plug, "~> 1.20.3"},
-      # NOTE: tentacat 2.2.0 declares httpoison ~> 1.0. httpoison 3 brings hackney 4,
+      {:plug, "~> 1.21.0"},
+      # NOTE: tentacat 2.5.0 declares httpoison ~> 2.0. httpoison 3 brings hackney 4,
       # which carries the 2026 hackney CVE fixes. Drop the override when tentacat
       # allows httpoison 3.
       {:httpoison, "~> 3.0.0", override: true},
@@ -60,12 +54,12 @@ defmodule Slax.Mixfile do
       {:stream_data, "~> 1.4.0", only: :test},
       {:quantum, "~> 3.0"},
       {:timex, "~> 3.7"},
-      {:tentacat, "~> 2.2.0"},
+      {:tentacat, "~> 2.5.0"},
       {:credo, "~> 1.7.18", only: [:dev, :test], runtime: false},
       {:inflex, "~> 2.1.0"},
-      {:gun, "~> 2.6.0"},
+      {:gun, "~> 2.9.0"},
       {:oban, "~> 2.24.1"},
-      {:certifi, "~> 2.17.0"},
+      {:certifi, "~> 2.20.0"},
       {:castore, "~> 1.0.18"},
       {:phoenix_view, "~> 2.0"}
     ]
