@@ -4,9 +4,7 @@ on:
     types:
       - opened
       - labeled
-  pull_request_target:
-    types:
-      - labeled
+permissions: {}
 jobs:
   issue_opened:
     name: issue_opened
@@ -37,16 +35,15 @@ jobs:
   ready_to_work:
     name: ready_to_work
     runs-on: ubuntu-latest
-    if: (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'dependencies')) ||
-      (github.event.action == 'labeled' && github.event.label.name == 'approved')
+    if: github.event.action == 'labeled' && github.event.label.name == 'approved'
     steps:
-      - name: Move Dependabot PR or approved issues to Ready to work
+      - name: Move approved issues to Ready to work
         uses: leonsteinhaeuser/project-beta-automations@939000fb1900c9fc4f7b5058a09d9f833ebc6859 # v2.2.1
         with:
           gh_token: ${{ secrets.GH_TOKEN }}
           organization: revelrylabs
           project_id: 13
-          resource_node_id: ${{ github.event.pull_request.node_id }}${{ github.event.issue.node_id }}
+          resource_node_id: ${{ github.event.issue.node_id }}
           status_value: Ready to Work # Target status
   maintenance:
     name: maintenance
